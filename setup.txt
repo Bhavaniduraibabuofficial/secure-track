@@ -1,0 +1,59 @@
+Secure Track – Setup Instructions:
+1. Install Required Software: Ensure the following tools are installed:
+    a. Python 3.10+ : Download from the official Python website.
+    b. MySQL Server / XAMPP : Install & start:
+•	MySQL Database
+•	phpMyAdmin (optional)
+    c. pip and virtual environment
+                 python -m pip install --upgrade pip
+                 python -m venv venv
+                 venv\Scripts\activate
+2. Install Dependencies : Inside your virtual environment, run:
+       pip install flask flask-mysqldb flask-login twilio python-dotenv werkzeug gunicorn
+       Create a requirements.txt : pip freeze > requirements.txt
+3. MySQL Database Setup
+      Create Database : Log into phpMyAdmin or MySQL terminal
+       CREATE DATABASE securetrack;
+       USE securetrack;
+4. Configure config.py
+class Config:
+    SECRET_KEY = "your_secret_key"
+
+    MYSQL_HOST = "localhost"
+    MYSQL_USER = "root"
+    MYSQL_PASSWORD = ""
+    MYSQL_DB = "securetrack"
+
+    TWILIO_SID = "your_twilio_sid"
+    TWILIO_AUTH = "your_twilio_auth"
+    TWILIO_NUMBER = "+1xxxxxxxx"
+5. Twilio Setup
+   a. Create account
+     Go to Twilio → Console → SMS → Get trial number.
+    b. Verify numbers
+     Add your phone number as verified (Trial mode).
+   c. Paste Credentials
+     Copy:
+•	ACCOUNT SID
+•	AUTH TOKEN
+•	Twilio phone number
+      Paste into config.py.
+   d. Test SMS
+Create a test script:
+     from twilio.rest import Client
+     from config import Config
+
+     client = Client(Config.TWILIO_SID, Config.TWILIO_AUTH)
+
+     message = client.messages.create(
+     body="SecureTrack Test SMS",
+     from_=Config.TWILIO_NUMBER,
+     to="+91xxxxxxxxxx"
+      )
+     print(message.sid)
+6. Run Flask Application
+         Start server:
+         python app.py
+         Open in browser:
+         http://127.0.0.1:5000
+
